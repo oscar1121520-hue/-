@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國小複習試卷導覽系統</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #eef2f3; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { font-weight: bold; display: block; margin-bottom: 8px; color: #34495e; }
+        select { width: 100%; padding: 12px; border: 1px solid #bdc3c7; border-radius: 8px; font-size: 16px; background-color: #fff; cursor: pointer; }
+        select:focus { border-color: #3498db; outline: none; box-shadow: 0 0 5px rgba(52,152,219,0.3); }
+        button { width: 100%; padding: 14px; background-color: #3498db; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; margin-top: 10px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #2980b9; }
+        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📚 複習試卷導覽</h2>
+    
+    <div class="form-group">
+        <label>第一步：選擇年級</label>
+        <select id="gradeSelect">
+            <option value="">-- 請選擇年級 --</option>
+            <option value="3">三年級 (三下)</option>
+            <option value="5">五年級 (五下)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>第二步：選擇科目</label>
+        <select id="subjectSelect">
+            <option value="">-- 請先選擇年級 --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>第三步：選擇章節</label>
+        <select id="chapterSelect">
+            <option value="">-- 請先選擇科目 --</option>
+        </select>
+    </div>
+
+    <button id="okBtn" disabled>確定進入練習 (OK)</button>
+</div>
+
+<script>
+    const data = {
+        "3": {
+            "國語": [
+                {n:"三下國語L1", u:"https://forms.gle/CdpfdRZGo2BHdCfS9"},
+                {n:"三下國語L2", u:"https://forms.gle/XZgKYjUzTbngt1w4A"},
+                {n:"三下國語L3", u:"https://forms.gle/aNKHzFgcDrKYRp4u8"},
+                {n:"三下國語L4", u:"https://forms.gle/NasyTKHdddXpE25e7"},
+                {n:"三下國語L5", u:"https://forms.gle/yW8BernJZuoGhQ4V6"},
+                {n:"三下國語L6", u:"https://forms.gle/DUiDNMis6P69fA8HA"}
+            ],
+            "自然": [
+                {n:"三下自然1-1", u:"https://forms.gle/eKTyUfB1LQGoNgKv5"},
+                {n:"三下自然1-2", u:"https://forms.gle/jBmJQa3wwb9JR1Tk8"},
+                {n:"三下自然1-3", u:"https://forms.gle/R5ZR9vgor7XkhRtz5"},
+                {n:"三下自然2-1", u:"https://forms.gle/oqzqwJKHp5v7TsBf7"},
+                {n:"三下自然2-2", u:"https://forms.gle/ZXATNEtzRbReesyW6"},
+                {n:"三下自然2-3", u:"https://forms.gle/eHQML52xmh4tANk58"}
+            ],
+            "社會": [
+                {n:"三下社會1-1", u:"https://forms.gle/658qCajy9R8Epvuo6"},
+                {n:"三下社會1-2", u:"https://forms.gle/BuvdUZT38rRw4mD6A"},
+                {n:"三下社會1-3", u:"https://forms.gle/24TTe1H4hLwayrsq5"},
+                {n:"三下社會2-1", u:"https://forms.gle/6vZCu1sgeXit7UaQ6"},
+                {n:"三下社會2-2", u:"https://forms.gle/aQP3Sq5fHHvC7TA67"}
+            ]
+        },
+        "5": {
+            "國語": [
+                {n:"五下國語L1", u:"https://forms.gle/kHAYKhSyAEcSHhjd7"},
+                {n:"五下國語L2", u:"https://forms.gle/KwsLwfQLZ3e4vreL6"},
+                {n:"五下國語L3", u:"https://forms.gle/QidxpLzW1H2SfYt9A"},
+                {n:"五下國語L4", u:"https://forms.gle/vh5TFkkSufxArNJYA"},
+                {n:"五下國語L5", u:"https://forms.gle/1ZHYgBCoGAxpDG896"},
+                {n:"五下國語L6", u:"https://forms.gle/Rcj8BbV4fJcWgQaA8"}
+            ],
+            "自然": [
+                {n:"五下自然1-1", u:"https://forms.gle/iUZSobUqu64339rBA"},
+                {n:"五下自然1-2", u:"https://forms.gle/9PJzMWTgQ8812P6L8"},
+                {n:"五下自然1-3", u:"https://forms.gle/78bM2DccPkjm16Lv6"},
+                {n:"五下自然2-1", u:"https://forms.gle/9upNkyACXneTrJbK8"},
+                {n:"五下自然2-2", u:"https://forms.gle/HLfqrXLubG88mP4n9"},
+                {n:"五下自然2-3", u:"https://forms.gle/TMGpshSBNotwhyzVA"}
+            ],
+            "社會": [
+                {n:"五下社會1-1", u:"https://forms.gle/SnWXpGspj9aLCsGW7"},
+                {n:"五下社會1-2", u:"https://forms.gle/VKBWYzL6oGUC2vwN6"},
+                {n:"五下社會2-1", u:"https://forms.gle/iyWnHAnTKXNSyAfb6"},
+                {n:"五下社會2-2", u:"https://forms.gle/hCZHYzeuvG83ZWrR8"},
+                {n:"五下社會2-3", u:"https://forms.gle/DX1D7i3dGTKKxxer5"}
+            ]
+        }
+    };
+
+    const gSel = document.getElementById('gradeSelect');
+    const sSel = document.getElementById('subjectSelect');
+    const cSel = document.getElementById('chapterSelect');
+    const btn = document.getElementById('okBtn');
+
+    // 當年級改變時
+    gSel.onchange = function() {
+        // 重置後面兩個選單
+        sSel.innerHTML = '<option value="">-- 選擇科目 --</option>';
+        cSel.innerHTML = '<option value="">-- 請先選擇科目 --</option>';
+        btn.disabled = true;
+
+        if (this.value !== "") {
+            const subjects = Object.keys(data[this.value]);
+            subjects.forEach(s => {
+                let opt = document.createElement('option');
+                opt.value = s;
+                opt.textContent = s;
+                sSel.appendChild(opt);
+            });
+        } else {
+            sSel.innerHTML = '<option value="">-- 請先選擇年級 --</option>';
+        }
+    };
+
+    // 當科目改變時
+    sSel.onchange = function() {
+        cSel.innerHTML = '<option value="">-- 選擇章節 --</option>';
+        btn.disabled = true;
+
+        if (this.value !== "") {
+            const grade = gSel.value;
+            const chapters = data[grade][this.value];
+            chapters.forEach(item => {
+                let opt = document.createElement('option');
+                opt.value = item.u;
+                opt.textContent = item.n;
+                cSel.appendChild(opt);
+            });
+        } else {
+            cSel.innerHTML = '<option value="">-- 請先選擇科目 --</option>';
+        }
+    };
+
+    // 當章節改變時
+    cSel.onchange = function() {
+        btn.disabled = (this.value === "");
+    };
+
+    // 按下 OK 鈕
+    btn.onclick = function() {
+        const url = cSel.value;
+        if (url) {
+            window.open(url, '_blank');
+        }
+    };
+</script>
+
+</body>
+</html>
